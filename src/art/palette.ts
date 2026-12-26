@@ -1,0 +1,9 @@
+export const black = '#060607';
+export const ink = '#211929';
+export const paper = '#fffdf5';
+export const gold = '#ffcf49';
+export const cobalt = '#2a35e0';
+export const lilac = '#a6afff';
+export const pink = '#ffb0c8';
+export const coral = '#ff704d';
+export const green = '#21865e';
