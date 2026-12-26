@@ -1,0 +1,453 @@
+:root {
+  --paper: #fffdf5;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.graduate {
+  display: block;
+  width: min(250px, 60%);
+  margin-top: 36px;
+  overflow: visible;
+}
+
+.edge {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: var(--edge-height);
+  fill: var(--field);
+  pointer-events: none;
+}
+
+.dreams {
+  stroke: light-dark(#211929, #fffdf5);
+}
+.lost-tokens {
+  stroke: light-dark(#1b1420, #ffe9ef);
+}
+@media (max-width: 1000px) {
+  .machine-top {
+    margin-top: 4vw;
+  }
+}
+
+.word-mark {
+  fill: light-dark(#6c5575, #dbcde5);
+}
+.part-actions .word-mark,
+footer .word-mark {
+  fill: var(--paper);
+}
+.edge-token {
+  stroke: var(--paper);
+  stroke-width: 2px;
+}
+.edge .punctuation {
+  fill: #ffcf49;
+  color: #211929;
+}
+/* Reverse the colours next to the yellow section. */
+:is(.part-system, .part-safety) .edge .punctuation {
+  fill: #211929;
+  color: #ffcf49;
+}
+.cut :is(path, rect, circle, ellipse) {
+  fill: var(--paper);
+  stroke: var(--paper);
+  stroke-width: calc(2 * var(--sticker));
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.connected {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pupils {
+    transform: none !important;
+  }
+}
+.awake .nest-head {
+  transform: translate(-7px, -32px) rotate(-16deg);
+}
+.nest-head {
+  transform-origin: 75px 69px;
+}
+.awake .stretch {
+  transform: translateX(-10px);
+}
+/* Overlap the top of the tokens by two pixels with the cat's sticker. */
+.walkway {
+  position: absolute;
+  inset-inline: var(--gutter);
+  bottom: calc(100% + var(--edge-height) - 10px + var(--sticker));
+  container-type: inline-size;
+  pointer-events: none;
+}
+.walker {
+  display: block;
+  width: var(--walker-width);
+  overflow: visible;
+  transform: translateX(calc(72cqi - 72%));
+  --lap: 60s;
+}
+.far-front,
+.far-hind {
+  transform: translateX(16px) rotate(-22deg);
+}
+.near-front,
+.near-hind {
+  transform: translateX(-16px) rotate(22deg);
+}
+@media (max-width: 600px) {
+  .walker {
+    --lap: 26s;
+  }
+}
+/* The planted paw travels 34.5 of 230 units in 0.6s. Match that speed. */
+@supports (animation-duration: calc(1px / 1px * 1s)) {
+  .walker {
+    --lap: calc((100cqi - var(--walker-width)) / var(--walker-width) * 8s);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .walker {
+    animation: cross var(--lap) linear infinite;
+  }
+  .walker .direction {
+    transform-origin: 103px 112px;
+    animation:
+      face-forward var(--lap) step-end infinite,
+      pivot calc(var(--lap) / 2) ease-in-out infinite;
+  }
+  .walker,
+  .walker .direction {
+    animation-delay: calc(var(--lap) * -0.14);
+  }
+
+  .pupils {
+    transition: transform 0.12s ease-out;
+  }
+  .nest-head {
+    transition: transform 0.56s cubic-bezier(0.4, 0, 0.5, 1);
+  }
+  .stretch {
+    transition: transform 0.4s ease-out;
+  }
+  .machine-cat .spinner {
+    animation: loading 0.96s steps(8) infinite;
+  }
+  .rays,
+  .caret {
+    animation: blink 1.2s steps(2, jump-none) infinite;
+  }
+  .float {
+    animation: drift 3.5s ease-in-out infinite alternate;
+  }
+  .connected {
+    animation: contact 5s step-end infinite;
+  }
+  .forearm,
+  .plug,
+  .cable {
+    animation: plug 5s ease-in-out infinite;
+  }
+  .forearm {
+    transform-origin: 155px 83px;
+    animation-name: extend;
+  }
+  .cable {
+    transform-origin: 123px 318px;
+    animation-name: slack;
+  }
+  .needle {
+    transform-origin: 85px 250px;
+    animation: needle 3.6s ease-in-out infinite alternate;
+  }
+  .bat {
+    transform-origin: 88px 54px;
+    animation: tap 5s ease-in-out infinite;
+  }
+  .eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wink 6.4s linear infinite;
+  }
+
+  .awake .eyes {
+    animation:
+      open-eyes 0.65s ease-out,
+      wink 6s 0.65s linear infinite;
+  }
+  .awake .nest-head {
+    animation: lift 0.72s ease-in-out;
+  }
+
+  .high-tail {
+    transform-origin: 187px 54px;
+    animation: swish 2.2s ease-in-out infinite alternate-reverse;
+  }
+  .breath {
+    transform-origin: 130px 107px;
+    animation: breathe 2.4s ease-in-out infinite alternate;
+  }
+  .dream {
+    animation: dream 3.6s ease-in-out infinite;
+  }
+  .dream.later {
+    animation-delay: -1.4s;
+  }
+
+  .reach {
+    transform-origin: 60px 156px;
+    animation: tap 3.3s ease-in-out infinite;
+  }
+  .return-key {
+    animation: press-key 3.3s ease-in-out infinite;
+  }
+  .stride {
+    animation: step 1s linear var(--phase, 0s) infinite;
+  }
+  .far-front {
+    --phase: -0.25s;
+  }
+  .far-hind {
+    --phase: -0.5s;
+  }
+  .near-front {
+    --phase: -0.75s;
+  }
+  .stroll {
+    animation: bob 0.25s ease-in-out infinite alternate;
+  }
+  .nod {
+    transform-origin: 54px 50px;
+    animation: nod 0.25s -0.12s ease-in-out infinite alternate;
+  }
+  .stride-tail {
+    transform-origin: 149px 52px;
+    animation: swish 1s ease-in-out infinite alternate;
+  }
+}
+@keyframes cross {
+  0%,
+  100% {
+    transform: translateX(calc(100cqi - 100%));
+  }
+  50% {
+    transform: translateX(0);
+  }
+}
+@keyframes face-forward {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+}
+/* Crouch briefly on the planted paws at each turn. */
+@keyframes pivot {
+  0%,
+  100% {
+    scale: 0.84 0.93;
+  }
+  1%,
+  99% {
+    scale: 1;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes loading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes contact {
+  52% {
+    visibility: visible;
+  }
+  82% {
+    visibility: hidden;
+  }
+}
+@keyframes plug {
+  0%,
+  22%,
+  100% {
+    transform: translateX(0);
+  }
+  54%,
+  80% {
+    transform: translateX(66px);
+  }
+}
+@keyframes extend {
+  0%,
+  22%,
+  100% {
+    transform: skewX(0deg);
+  }
+  54%,
+  80% {
+    transform: skewX(31deg);
+  }
+}
+@keyframes slack {
+  0%,
+  22%,
+  100% {
+    transform: scaleX(1);
+  }
+  54%,
+  80% {
+    transform: scaleX(1.283);
+  }
+}
+@keyframes needle {
+  from {
+    transform: rotate(-35deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes wink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97.5% {
+    transform: scaleY(0.06);
+  }
+}
+
+@keyframes open-eyes {
+  0%,
+  28% {
+    transform: scaleY(0.08);
+  }
+  62% {
+    transform: scaleY(0.62);
+  }
+  77% {
+    transform: scaleY(0.19);
+  }
+}
+@keyframes lift {
+  0%,
+  12% {
+    transform: translateY(1px);
+  }
+  75% {
+    transform: translate(-6px, -38px) rotate(-21deg);
+  }
+}
+@keyframes swish {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes breathe {
+  to {
+    transform: scaleY(1.034);
+  }
+}
+@keyframes dream {
+  0% {
+    transform: translate(3px, 7px) scale(0.8);
+    opacity: 0;
+  }
+  22%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-3px, -10px) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes tap {
+  0%,
+  57%,
+  90%,
+  100% {
+    transform: rotate(0);
+  }
+  72% {
+    transform: rotate(5deg);
+  }
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes press-key {
+  0%,
+  74%,
+  90%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(4px);
+  }
+}
+/* The round end travels at ground speed for the first 60% of the step. */
+@keyframes step {
+  0%,
+  100% {
+    transform: translate(-17.25px, 0) rotate(24deg);
+  }
+  60% {
+    transform: translate(17.25px, 0) rotate(-24deg);
+  }
+  68% {
+    transform: translate(15px, -6px) rotate(-21deg);
+  }
+  80% {
+    transform: translate(1px, -13px) rotate(-2deg);
+  }
+  92% {
+    transform: translate(-15px, -6px) rotate(21deg);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-3px);
+  }
+}
+@keyframes nod {
+  to {
+    transform: translateY(2px) rotate(3deg);
+  }
+}

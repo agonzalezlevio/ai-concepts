@@ -1,0 +1,270 @@
+/* Pointer feedback only where hover exists, so taps do not leave it stuck. */
+@media (hover: hover) {
+  .top nav a:hover,
+  .index .group:hover,
+  footer a:hover {
+    text-decoration: underline;
+  }
+  .lang:hover,
+  .open-menu:hover,
+  .close-menu:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .index li a:hover {
+    background: light-dark(#fff, #ffffff2e);
+  }
+  .choice:hover {
+    background: #ffe9a8;
+  }
+  .demo-hero .btn:hover:not(:disabled, :active) {
+    color: #1b1420;
+    background: #ffe9a8;
+  }
+  .btn:hover:not(:disabled, .demo-hero .btn) {
+    filter: brightness(1.12);
+  }
+  .segmented button:hover:not([aria-pressed='true']) {
+    background: var(--track);
+  }
+}
+
+/* Keep the text in view next to tall demos, if the window is tall enough. */
+@media (min-width: 1001px) and (min-height: 760px) {
+  .text {
+    position: sticky;
+    top: 92px;
+  }
+}
+@media (min-width: 1700px) {
+  :root {
+    --wide: 1440px;
+  }
+  body {
+    font-size: 18px;
+  }
+}
+@media (max-width: 1000px) {
+  .stage,
+  .part > header,
+  .concept,
+  .quiz {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top nav {
+    display: none;
+  }
+  .open-menu {
+    display: inline-flex;
+  }
+  .index {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .index ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .say {
+    min-height: 0;
+  }
+}
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+  .index li a {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 88px;
+    padding: 10px;
+    font-size: 14px;
+    hyphens: auto;
+  }
+  .index .done {
+    position: absolute;
+    top: 10px;
+    right: 8px;
+  }
+  .badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+  }
+  .badge .lucide {
+    width: 24px;
+    height: 24px;
+  }
+  .title {
+    gap: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .brand {
+    gap: 6px;
+    font-size: 16px;
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    flex: none;
+  }
+  .lang {
+    padding: 0 10px;
+  }
+  .lang .lucide {
+    display: none;
+  }
+}
+
+@media (max-width: 349px) {
+  .lang {
+    padding-inline: 6px;
+  }
+  .index li a {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}
+
+/* Fit the opening phrase in the machine on narrow phones. */
+@container (max-width: 380px) {
+  .screen {
+    gap: 5px;
+    padding-inline: 10px;
+  }
+  .piece {
+    padding-inline: clamp(6px, 6cqw - 9px, 12px);
+    font-size: clamp(18px, 7cqw, 22px);
+  }
+  .demo-hero .btn {
+    padding-inline: 6px;
+    gap: 6px;
+  }
+}
+
+/* Narrow demos */
+@container (max-width: 540px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-hero .row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .segmented.long {
+    flex-direction: column;
+  }
+  .messages.scored li {
+    grid-template-columns: 1fr auto;
+  }
+  .messages.scored li > span:first-child,
+  .messages.scored .bar {
+    grid-column: 1 / -1;
+  }
+  .messages.scored b {
+    order: 1;
+    justify-self: start;
+  }
+  .messages.scored .num {
+    order: 2;
+  }
+  .messages.scored .bar {
+    order: 3;
+    margin-top: 4px;
+  }
+}
+@container (max-width: 440px) {
+  .choice {
+    grid-template-columns: 6em 1fr 3.4em;
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .chat li {
+    grid-template-columns: 1fr auto;
+  }
+  .chat li > span:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .log li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell {
+    padding: 10px;
+  }
+  .rounds li {
+    grid-template-columns: 4.6em 1fr;
+  }
+  .rounds code {
+    grid-column: 2;
+  }
+  .map button {
+    font-size: 14px;
+  }
+  .cases i {
+    width: 12px;
+    height: 12px;
+  }
+  .runs th,
+  .runs td {
+    padding-inline: 4px;
+  }
+  .messages b {
+    max-width: 8.5em;
+  }
+  .sheet,
+  .list li {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 1340px) {
+  .plant {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .part > header {
+    gap: 40px;
+    justify-items: center;
+    text-align: center;
+  }
+  .stage {
+    gap: 20px;
+  }
+  .stage::before {
+    width: 130vw;
+    right: -15vw;
+    top: 34%;
+  }
+  .quiz > div:first-of-type {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .quiz h2 {
+    font-size: clamp(26px, 7.5vw, 44px);
+  }
+  .graduate {
+    flex: none;
+    width: clamp(82px, 24vw, 154px);
+    margin-top: 0;
+  }
+  .scene {
+    max-width: 560px;
+  }
+}

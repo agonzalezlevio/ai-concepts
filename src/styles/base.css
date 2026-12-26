@@ -1,0 +1,150 @@
+/* Colours: pink and cobalt lead, red is only for things that go wrong. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #17121c);
+  --ink: light-dark(#1b1420, #f6eef4);
+  --mute: light-dark(#665c6c, #b3a7ba);
+  --panel: light-dark(#f6f1f5, #241c2b);
+  --card: light-dark(#fff, #31273a);
+  --soft: light-dark(#f1ebf1, #31273a);
+  --track: light-dark(#1b14201a, #ffffff24);
+  --line: light-dark(#d9ced8, #4a3d54);
+  --blue: light-dark(#2a35e0, #98a1ff);
+  --on-blue: light-dark(#fff, #14102a);
+  --blue-soft: light-dark(#dfe1ff, #2b2f66);
+  --pink: light-dark(#ffc4d6, #6d2f4f);
+  --pink-strong: light-dark(#ff9ab9, #c25c8b);
+  --grey: light-dark(#8d8194, #a596b0);
+  --red: light-dark(#c22d12, #ff9a80);
+  --red-soft: light-dark(#ffe0d8, #56231a);
+  --mono: 'Spline Sans Mono', ui-monospace, Consolas, monospace;
+  --display: 'Funnel Display', system-ui, sans-serif;
+  --wide: 1240px;
+  --sticker: clamp(3.25px, 0.48vw, 6px);
+  --walker-width: clamp(88px, 11vw, 144px);
+  --edge-height: 44px;
+  --gutter: max(
+    5vw,
+    16px,
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px),
+    calc((100vw - var(--wide)) / 2)
+  );
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 76px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.55 'Funnel Sans',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.view:focus {
+  outline: none;
+}
+mark {
+  background: var(--pink);
+  color: inherit;
+  padding: 0.05em 0.2em;
+  border-radius: 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+code,
+.num {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+code {
+  overflow-wrap: anywhere;
+}
+.num {
+  color: var(--mute);
+  white-space: nowrap;
+  font-weight: 400;
+}
+.lucide {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.noscript {
+  padding: 24px;
+}
+.band {
+  padding: clamp(48px, 7vw, 104px) var(--gutter);
+}
